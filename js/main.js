@@ -60,7 +60,7 @@ function switchTab(tab) {
   if (bkEl) bkEl.style.visibility = tab === 'campaign' ? 'hidden' : 'visible';
   if (tab === 'campaign') {
     const hdr = document.querySelector('.cl-header'); if (hdr) hdr.classList.remove('in-campaign');
-    const tEl = document.querySelector('.cl-title'); if (tEl) tEl.textContent = 'Cell Lab EVO — Выбор режима';
+    const tEl = document.querySelector('.cl-title'); if (tEl) tEl.textContent = 'Project CellO • by Qetryz';
   }
   document.getElementById('navDishControls').style.display = tab === 'dish' ? 'flex' : 'none';
   document.getElementById('navGenomeControls').style.display = tab === 'genome' ? 'flex' : 'none';
@@ -308,7 +308,7 @@ mainCanvas.addEventListener('wheel', e => {
 function openPresets() {
   if (activeChallenge) return;
   drawer.innerHTML = `
-    <div class="drawer-header"><h3>🧪 Пресеты Cell Lab</h3><button class="close-btn" id="closeD">×</button></div>
+    <div class="drawer-header"><h3>🧪 Пресеты Project CellO</h3><button class="close-btn" id="closeD">×</button></div>
     ${PRESETS.map((p, idx) => {
       const soupLk = p.isSoup && !isCampaignComplete(), lk = p.isSoup ? [] : getLockedTypesInGenome(p.genome), isLk = soupLk || lk.length > 0;
       return `<div class="preset-card ${isLk ? 'locked' : ''}" data-pi="${idx}" data-locked="${isLk ? '1' : ''}">

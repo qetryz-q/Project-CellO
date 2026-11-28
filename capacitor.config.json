@@ -1,6 +1,6 @@
 {
-  "appId": "com.celllabevo.app",
-  "appName": "Cell Lab EVO",
+  "appId": "com.qetryz.projectcello",
+  "appName": "Project CellO",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
