@@ -48,7 +48,7 @@ jobs:
             fi
           done
           if [ -f "$BASE/values/ic_launcher_background.xml" ]; then
-            sed -i 's/#[0-9A-Fa-f]\{6\}/#0b110d/g' "$BASE/values/ic_launcher_background.xml"
+            sed -i 's/#[0-9A-Fa-f]\{6\}/#e8f8fd/g' "$BASE/values/ic_launcher_background.xml"
           fi
       - name: Build APK
         run: |
