@@ -1,0 +1,464 @@
+/* === Authentic Cell Lab UI Theme === */
+:root {
+  --bg: #1e1e1e;
+  --bg-deep: #171717;
+  --panel: rgba(30, 30, 30, 0.94);
+  --panel-solid: #262626;
+  --tab-bg: #2c2c2c;
+  --border: #558b2f;
+  --border-dim: #3d6322;
+  --accent: #ffa000;
+  --accent2: #58a61e;
+  --green-track: #529c1c;
+  --text: #e6e6e6;
+  --muted: #a6a6a6;
+  --danger: #e05252;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh;
+  overflow: hidden; background: var(--bg); color: var(--text);
+  font-family: Roboto, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.app-shell { display: flex; flex-direction: column; width: 100%; height: 100dvh; background: var(--bg); }
+
+/* === Top Action Bar (Cell Lab) === */
+.cl-header {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 46px; padding: 0 8px; background: var(--bg-deep);
+  border-bottom: 2px solid var(--border); flex-shrink: 0; z-index: 35; gap: 6px;
+}
+.cl-brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.cl-back { font-size: 24px; line-height: 1; color: #bdbdbd; padding-right: 1px; cursor: pointer; }
+.cl-logo { flex-shrink: 0; display: block; }
+.cl-title {
+  font-size: 16px; font-weight: 400; color: #f0f0f0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.1px;
+}
+.nav-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+.cl-sq-btn {
+  height: 34px; min-width: 36px; padding: 0 9px;
+  background: #252525; color: #ececec;
+  border: 1.5px solid var(--border); border-radius: 3px;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+}
+.cl-sq-btn:active { background: #333; transform: translateY(1px); }
+.cl-sq-btn.active { border-color: var(--accent); color: var(--accent); background: #2f281a; }
+.cl-sq-btn.primary { border-color: #6bb82d; background: #263818; color: #e2f8cf; }
+.cl-thermo-btn { width: 42px; padding: 0; background: #222; }
+
+/* === Tab Strip (SUBSTRATE / MICROSCOPE / GENOME / CELLS) === */
+.cl-tabs {
+  display: flex; align-items: stretch; height: 39px;
+  background: var(--tab-bg); border-bottom: 1.5px solid var(--border);
+  flex-shrink: 0; z-index: 30;
+}
+.nav-tab {
+  flex: 1; border: none; border-right: 1px solid #3c3c3c;
+  background: transparent; color: #cfcfcf;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.4px;
+  text-transform: uppercase; cursor: pointer; position: relative;
+  padding: 0 4px; white-space: nowrap;
+}
+.nav-tab:last-child { border-right: none; }
+.nav-tab.active { color: #ffffff; background: #333333; }
+.nav-tab.active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1.5px;
+  height: 3.5px; background: var(--accent);
+}
+
+.tab-view { position: relative; flex: 1; width: 100%; overflow: hidden; display: none; }
+.tab-view.active { display: flex; flex-direction: column; }
+
+canvas#sim, canvas#previewCanvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+/* === Buttons (Cell Lab Green-Bordered Rectangles) === */
+.btn {
+  background: #272727; color: #eaeaea; border: 1.5px solid var(--border);
+  border-radius: 3px; padding: 6px 12px; font-size: 13px; font-weight: 500;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+}
+.btn:active { background: #343434; }
+.btn.active { border-color: var(--accent); color: var(--accent); background: #2c2416; }
+.btn.primary { border-color: #6bb82d; background: #263818; color: #e2f8cf; }
+.btn.danger { border-color: #b84444; color: #f7b0b0; }
+
+/* === Dish HUD === */
+.hud-top {
+  position: absolute; top: 8px; left: 8px; right: 8px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  pointer-events: none; z-index: 10; gap: 8px;
+}
+.stats-card {
+  background: rgba(24, 24, 24, 0.9); border: 1.5px solid var(--border);
+  border-radius: 3px; padding: 6px 9px; pointer-events: auto;
+  font-size: 11px; line-height: 1.4;
+  display: flex; flex-direction: column; gap: 2px; min-width: 132px;
+}
+.stats-row { display: flex; justify-content: space-between; gap: 10px; color: #c8c8c8; }
+.stats-row b { color: #9be564; font-variant-numeric: tabular-nums; }
+canvas#graph { width: 116px; height: 24px; background: #141414; border: 1px solid #35571e; margin-top: 2px; }
+
+.hud-bottom {
+  position: absolute; bottom: 8px; left: 8px; right: 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  pointer-events: none; z-index: 10;
+}
+.toolbar {
+  display: flex; gap: 3px; background: rgba(26, 26, 26, 0.94);
+  border: 1.5px solid var(--border); border-radius: 3px; padding: 3px;
+  pointer-events: auto; max-width: 100%; overflow-x: auto;
+}
+.tool-btn {
+  background: transparent; border: 1px solid transparent; color: #c6c6c6;
+  border-radius: 2px; padding: 6px 10px; font-size: 12px; font-weight: 500;
+  white-space: nowrap; cursor: pointer;
+}
+.tool-btn.active {
+  background: #333; border-color: var(--accent); color: #fff;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.tool-btn.danger { color: #f29a9a; }
+
+/* === Drawer (Substrate / Presets / Inspector) === */
+.drawer {
+  position: absolute; bottom: 98px; left: 8px; right: 8px; max-width: 520px; margin: 0 auto;
+  max-height: 64vh; overflow-y: auto; background: #212121;
+  border: 1.5px solid var(--border); border-radius: 3px; padding: 12px 14px;
+  z-index: 20; display: none; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.75);
+}
+.drawer.open { display: block; }
+.drawer-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1.5px solid var(--border);
+}
+.drawer-header h3 { margin: 0; font-size: 14px; font-weight: 600; color: #f0f0f0; text-transform: uppercase; letter-spacing: 0.4px; }
+.close-btn {
+  background: #2b2b2b; border: 1px solid var(--border); color: #eee;
+  width: 28px; height: 28px; border-radius: 3px; font-size: 16px; cursor: pointer;
+}
+
+.preset-card {
+  background: #282828; border: 1px solid #3f6624;
+  border-radius: 3px; padding: 9px 10px; margin-bottom: 7px; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.preset-card:active { background: #323232; border-color: var(--accent); }
+.preset-title { font-size: 13px; font-weight: 600; color: #f2f2f2; }
+.preset-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.badge {
+  display: inline-block; padding: 3px 8px; border-radius: 2px;
+  font-size: 11px; font-weight: 600; background: #263818;
+  border: 1px solid var(--border); color: #a7e872; white-space: nowrap;
+}
+
+/* === Genome Preview Area === */
+.preview-wrap {
+  position: relative; height: 39%; min-height: 205px; width: 100%;
+  background: #1d1d1d; border-bottom: 1px solid var(--border-dim); flex-shrink: 0;
+}
+.preview-hud-tl { position: absolute; top: 6px; left: 6px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; z-index: 4; }
+.preview-pill {
+  background: rgba(24, 24, 24, 0.86); border: 1px solid var(--border);
+  border-radius: 2px; padding: 3px 7px; font-size: 11px; color: #d8d8d8;
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 6px;
+}
+.preview-pill b { color: #9be564; }
+.preview-hud-tr { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; z-index: 4; }
+.preview-hud-tr .btn { padding: 4px 8px; font-size: 12px; }
+
+.preview-hud-bl {
+  position: absolute; bottom: 8px; left: 6px; right: 6px;
+  display: flex; justify-content: space-between; align-items: center; gap: 4px;
+  pointer-events: none; flex-wrap: wrap; z-index: 4;
+}
+.preview-bar {
+  display: flex; gap: 2px; pointer-events: auto;
+  background: rgba(24, 24, 24, 0.88); border: 1px solid var(--border);
+  border-radius: 2px; padding: 2px;
+}
+.mini-btn {
+  background: transparent; border: 1px solid transparent; color: #b8b8b8;
+  border-radius: 2px; padding: 3px 7px; font-size: 11px; font-weight: 600; cursor: pointer;
+}
+.mini-btn.active { background: #323232; border-color: var(--accent); color: #fff; }
+
+/* Full-width Cell Lab timeline slider under the cell preview */
+.cl-timeline-bar {
+  position: absolute; bottom: 38px; left: 8px; right: 8px; z-index: 5;
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(26, 26, 26, 0.9); padding: 4px 8px;
+  border: 1px solid var(--border-dim); border-radius: 3px;
+}
+.cl-timeline-bar .btn { padding: 3px 8px; font-size: 11px; }
+.cl-timeline-bar .timeline-range { flex: 1; width: auto !important; }
+.cl-step-tag {
+  font-size: 11px; font-weight: 600; color: var(--accent);
+  min-width: 44px; text-align: right; font-variant-numeric: tabular-nums;
+}
+
+/* === Authentic Cell Lab Genome Editor === */
+.editor-body {
+  flex: 1; overflow-y: auto; padding: 8px 10px 28px;
+  background: var(--bg); touch-action: pan-y;
+}
+.editor-inner { max-width: 580px; margin: 0 auto; }
+
+/* Signature Cell Lab Green-Track & Orange-Thumb Range Sliders */
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 24px; background: transparent;
+  margin: 0; cursor: pointer; touch-action: pan-y;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px; background: var(--green-track);
+  border-radius: 3px; border: 1px solid #356910;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent); border: 1px solid #b56800;
+  margin-top: -7px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+input[type="range"]::-moz-range-track {
+  height: 6px; background: var(--green-track);
+  border-radius: 3px; border: 1px solid #356910;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent); border: 1px solid #b56800;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* Signature Cell Lab Square Orange/Black Checkboxes */
+input[type="checkbox"] {
+  -webkit-appearance: none; appearance: none;
+  width: 19px; height: 19px; margin: 0; flex-shrink: 0;
+  background: #0a0a0a; border: 1.5px solid #59942a; border-radius: 2px;
+  cursor: pointer; vertical-align: middle; transform: none !important;
+}
+input[type="checkbox"]:checked {
+  background: var(--accent); border-color: #6ea836;
+  box-shadow: inset 0 0 0 1.5px #1f1f1f;
+}
+
+/* Signature Cell Lab Holo Spinner (<select>) with bottom-right triangle */
+select {
+  -webkit-appearance: none; appearance: none;
+  background-color: transparent;
+  background-image: linear-gradient(135deg, transparent 50%, #808080 50%);
+  background-position: calc(100% - 1px) calc(100% - 2px);
+  background-size: 9px 9px;
+  background-repeat: no-repeat;
+  color: #f0f0f0; border: none; border-bottom: 1.5px solid #6b6b6b;
+  border-radius: 0; padding: 4px 18px 4px 4px;
+  font-size: 13px; cursor: pointer; min-width: 64px; width: 100%;
+}
+select:focus { outline: none; border-bottom-color: var(--accent); }
+select option { background: #262626; color: #f0f0f0; }
+
+input[type="text"] {
+  background: transparent; color: #f2f2f2;
+  border: none; border-bottom: 1.5px solid #6b6b6b;
+  border-radius: 0; padding: 4px 4px; font-size: 13px; width: 100%;
+}
+input[type="text"]:focus { outline: none; border-bottom-color: var(--accent); }
+
+/* Layout helpers for exact Cell Lab editor rows */
+.cl-hr { border: none; border-top: 1.5px solid var(--border); margin: 8px 0; }
+.cl-section-title { font-size: 13px; font-weight: 700; color: #ebebeb; margin: 4px 0 6px; }
+.cl-lbl {
+  text-decoration: underline; text-underline-offset: 2px;
+  color: #dcdcdc; font-size: 13px; white-space: nowrap;
+}
+.cl-top-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+}
+.cl-btn-group { display: flex; gap: 6px; }
+.cl-btn-group .btn { padding: 6px 14px; font-size: 13px; }
+.cl-inline-spinner { display: flex; align-items: center; gap: 6px; min-width: 118px; }
+.cl-inline-spinner select { width: auto; flex: 1; }
+
+.cl-name-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.cl-name-row .btn { padding: 4px 9px; font-size: 12px; }
+
+.cl-prop-grid {
+  display: grid; grid-template-columns: 1fr 1.25fr;
+  gap: 8px 14px; align-items: center; padding: 2px 0;
+}
+.cl-check-cell { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cl-spin-cell { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cl-spin-cell select { flex: 1; min-width: 0; }
+
+.cl-child-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; margin-bottom: 6px;
+}
+.cl-child-mode { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 120px; }
+.cl-child-mode select { flex: 1; }
+.cl-child-chk { display: flex; align-items: center; gap: 7px; }
+
+.cl-slider-row {
+  display: flex; align-items: center; gap: 10px; margin: 6px 0;
+}
+.cl-slider-row .cl-lbl { min-width: 116px; }
+.cl-slider-row input[type="range"] { flex: 1; min-width: 80px; }
+.cl-val {
+  font-size: 12px; color: #c7e8a4; font-variant-numeric: tabular-nums;
+  min-width: 38px; text-align: right;
+}
+.cl-color-dot {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 1.5px solid #6ba832; display: inline-block; flex-shrink: 0;
+}
+
+/* Compact Mode Tabs Strip (M1..M12) */
+.mode-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin: 6px 0 8px; }
+.mode-tab {
+  padding: 4px 2px; border-radius: 2px; border: 1px solid #3c3c3c;
+  background: #252525; color: #b0b0b0; font-size: 10px; font-weight: 600;
+  cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1px;
+}
+.mode-tab.active {
+  border-color: var(--accent); color: #fff; background: #312c20;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.mode-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+/* Cards / Fields (used in Special Mechanics & Drawers) */
+.card {
+  background: #232323; border-top: 1.5px solid var(--border);
+  border-bottom: 1px solid #333; padding: 8px 4px; margin: 6px 0;
+}
+.card-title {
+  font-size: 12px; font-weight: 700; color: #a7e872;
+  text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.3px;
+}
+.field { margin-bottom: 8px; }
+.field:last-child { margin-bottom: 0; }
+.field label {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: #d8d8d8; margin-bottom: 3px;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.field label span { color: #c7e8a4; font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
+.toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; font-size: 13px; color: #dedede; }
+
+.saved-list { display: flex; flex-direction: column; gap: 5px; margin: 6px 0; padding: 6px; background: #1a1a1a; border: 1px solid var(--border-dim); }
+.saved-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 6px; background: #252525; border: 1px solid #383838; }
+.saved-item-name { font-size: 12px; color: #eee; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+
+/* === Cell Guide Tab === */
+.guide-scroll { width: 100%; height: 100%; overflow-y: auto; padding: 10px; background: var(--bg); }
+.guide-header { margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1.5px solid var(--border); }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px; padding-bottom: 24px; }
+.guide-card { background: #252525; border: 1px solid var(--border); border-radius: 3px; padding: 9px; display: flex; flex-direction: column; gap: 7px; }
+.guide-top { display: flex; align-items: center; gap: 10px; }
+.guide-canvas { width: 148px; height: 74px; border-radius: 2px; border: 1px solid var(--border-dim); flex: 0 0 148px; background: #191919; }
+.guide-meta { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.guide-title { font-size: 14px; font-weight: 700; color: #f0f0f0; }
+.guide-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.guide-badge { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 2px; background: #263818; border: 1px solid var(--border-dim); color: #9be564; }
+.guide-badge.muted { background: #303030; border-color: #4a4a4a; color: #bbb; }
+.guide-desc { font-size: 12px; line-height: 1.4; color: #ddd; }
+.guide-org { font-size: 11px; line-height: 1.35; color: #b0b0b0; background: #1d1d1d; padding: 5px 7px; border-left: 2px solid var(--accent); }
+
+@media (max-width: 600px) {
+  .preview-wrap { height: 37%; min-height: 195px; }
+  .cl-title { font-size: 14px; }
+  .nav-tab { font-size: 11px; }
+  .cl-slider-row .cl-lbl { min-width: 102px; font-size: 12px; }
+  .cl-prop-grid { grid-template-columns: 1fr 1.15fr; gap: 6px 10px; }
+}
+
+/* === PC Desktop 2-Column Layout === */
+@media (min-width: 900px) {
+  #viewGenome.active { flex-direction: row !important; }
+  #viewGenome .preview-wrap {
+    flex: 1 1 auto !important; height: 100% !important; min-height: 0 !important;
+    border-bottom: none !important; border-right: 1.5px solid var(--border) !important;
+  }
+  #viewGenome .editor-body {
+    flex: 0 0 470px !important; width: 470px !important; height: 100% !important;
+    padding: 12px 16px 32px !important;
+  }
+  #viewGenome .editor-inner { max-width: 100% !important; }
+  .drawer {
+    left: auto !important; right: 14px !important; top: 14px !important; bottom: 84px !important;
+    width: 420px !important; max-width: 420px !important; max-height: none !important; margin: 0 !important;
+  }
+  .stats-card { min-width: 165px; font-size: 12px; }
+  .guide-grid { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)) !important; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #181818; }
+  ::-webkit-scrollbar-thumb { background: #4a7827; border-radius: 2px; }
+}
+
+@media (max-width: 600px) { .nav-tab { font-size: 11px !important; padding: 0 4px !important; } }
+.camp-scroll { flex: 1; overflow-y: auto; padding: 12px; background: #191919; display: flex; flex-direction: column; gap: 14px; }
+.camp-hero { background: #222; border: 1.5px solid var(--border); border-radius: 4px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.camp-hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.camp-hero-title { font-size: 16px; font-weight: 700; color: #f2f2f2; }
+.camp-hero-sub { font-size: 12px; color: #bbb; margin-top: 2px; }
+.camp-hero-sub b { color: #9be564; }
+.camp-hero-btns { display: flex; gap: 6px; }
+.camp-pbar { height: 7px; background: #121212; border-radius: 4px; overflow: hidden; border: 1px solid #383838; }
+.camp-pbar-fill { height: 100%; background: linear-gradient(90deg, #6bb82d, #a3e635); transition: width 0.25s; }
+.camp-note { font-size: 11px; color: #9a9a9a; }
+.camp-complete-banner { font-size: 12px; font-weight: 600; color: #d9f99d; background: #263818; border: 1px solid #6bb82d; padding: 7px 9px; border-radius: 3px; }
+.camp-chapter { display: flex; flex-direction: column; gap: 6px; }
+.camp-chap-hdr { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; color: #e2f8cf; border-bottom: 1px solid #353535; padding-bottom: 4px; }
+.camp-chap-cnt { font-size: 11px; color: #9be564; background: #253319; padding: 1px 7px; border-radius: 10px; }
+.camp-chap-desc { font-size: 11px; color: #9a9a9a; }
+.camp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.camp-card { background: #232323; border: 1.5px solid #3a3a3a; border-radius: 4px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; }
+.camp-card.done { border-color: #4f7d27; background: #1f2819; }
+.camp-card.active { border-color: #ffa000; box-shadow: 0 0 0 1px #ffa000; }
+.camp-card.locked { opacity: 0.52; }
+.camp-card-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.camp-num { font-size: 11px; font-weight: 700; color: #9be564; background: #1a2413; padding: 1px 5px; border-radius: 2px; }
+.camp-name { font-size: 13px; font-weight: 700; color: #f0f0f0; flex: 1; }
+.camp-badge { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 2px; }
+.camp-badge.reward { background: #2f281a; border: 1px solid #c98a1c; color: #ffd166; }
+.camp-badge.done { background: #263818; border: 1px solid #6bb82d; color: #9be564; }
+.camp-badge.star { background: #2a2438; border: 1px solid #6c5ce7; color: #c4b5fd; }
+.camp-desc { font-size: 11.5px; line-height: 1.35; color: #ccc; }
+.camp-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 4px; border-top: 1px solid #303030; }
+.camp-goal { font-size: 11px; color: #b5e48c; }
+.challenge-hud { position: absolute; top: 8px; right: 8px; z-index: 18; width: min(310px, calc(100vw - 148px)); background: rgba(24,24,24,0.92); border: 1.5px solid #6bb82d; border-radius: 4px; padding: 7px 9px; color: #eee; backdrop-filter: blur(4px); display: flex; flex-direction: column; gap: 5px; }
+.ch-hud-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.ch-hud-title { font-size: 12px; font-weight: 700; color: #d9f99d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ch-hud-btns { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.ch-spawns { font-size: 10.5px; font-weight: 600; color: #ffd166; background: #2c2414; padding: 2px 6px; border-radius: 2px; border: 1px solid #7c5c1c; }
+.ch-hud-bar { height: 5px; background: #111; border-radius: 3px; overflow: hidden; }
+.ch-hud-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #6bb82d, #a3e635); transition: width 0.2s; }
+.ch-hud-meta { display: flex; flex-direction: column; gap: 2px; font-size: 10.5px; color: #d4d4d4; }
+.ch-hud-hint { font-size: 10px; color: #9ca3af; }
+.ch-hud-fail { color: #f87171; font-weight: 700; }
+.ch-modal-bg { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.72); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.ch-modal { background: #222; border: 2px solid #76c92e; border-radius: 6px; padding: 16px; max-width: 380px; width: 100%; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.6); }
+.ch-modal-title { font-size: 17px; font-weight: 700; color: #d9f99d; }
+.ch-modal-body { font-size: 13px; line-height: 1.45; color: #e5e5e5; }
+.ch-unlock-box { margin-top: 8px; padding: 9px 10px; background: #263818; border: 1px solid #6bb82d; border-radius: 4px; color: #e2f8cf; }
+.ch-modal-btns { display: flex; gap: 8px; justify-content: flex-end; }
+.tool-btn.ch-locked { opacity: 0.32; pointer-events: none; }
+.preset-card.locked { opacity: 0.5; cursor: not-allowed; }
+
+.env-locked-banner { background: #2f2419; border: 1px solid #c98a1c; color: #ffd166; font-size: 11.5px; font-weight: 600; padding: 7px 9px; border-radius: 4px; margin-bottom: 10px; }
+.env-locked-body { opacity: 0.52; pointer-events: none; user-select: none; }
+
+.cl-header.in-campaign { border-bottom-color: #d99b26 !important; background: #241f14 !important; }
+.cl-camp-pill { font-size: 10.5px; font-weight: 700; color: #ffd166; background: #3b2d12; border: 1px solid #c98a1c; padding: 2px 6px; border-radius: 3px; margin-right: 4px; flex-shrink: 0; }
+.home-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.home-mode-card { background: #232323; border: 1.5px solid var(--border); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.home-mode-card.sandbox { border-color: #6bb82d; background: linear-gradient(180deg, #212e18, #1c1c1c); }
+.home-mode-card.campaign { border-color: #c98a1c; background: linear-gradient(180deg, #2b2416, #1c1c1c); }
+.home-mode-title { font-size: 16px; font-weight: 700; color: #f5f5f5; }
+.home-mode-desc { font-size: 12px; color: #bbb; line-height: 1.4; }
+.home-mode-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; }

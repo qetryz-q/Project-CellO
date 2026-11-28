@@ -1,0 +1,8 @@
+{
+  "appId": "com.celllabevo.app",
+  "appName": "Cell Lab EVO",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
