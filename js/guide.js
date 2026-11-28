@@ -1,3 +1,4 @@
+import { ico } from './icons.js';
 import { CELL_TYPES, makeMode, padModes, genGenomeId } from './config.js?v=1795814353';
 import { spawnCell, linkCells } from './genetics.js?v=1795814353';
 import { stepWorld } from './physics.js?v=1795814353';
@@ -570,7 +571,7 @@ export function createGuide() {
 
     container.innerHTML = `
       <div class="guide-header">
-        <div style="font-size:15px;font-weight:700;">📖 Справочник клеток (${CELL_DOCS.length})</div>
+        <div style="font-size:15px;font-weight:700;">${ico('book', 16)} Справочник клеток (${CELL_DOCS.length})</div>
         <div style="font-size:11px;color:var(--muted);">Живая физика на практике (цикличные мини-симуляции)</div>
       </div>
       <div class="guide-grid">

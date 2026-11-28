@@ -1,3 +1,4 @@
+import { ico } from './icons.js';
 import { CELL_TYPES, env, PRESETS, cloneGenome, getLight } from './config.js?v=1795875229';
 import { createWorld, spawnCell, spawnFood, spawnParticle, removeCell, spawnPrimordialSoup } from './genetics.js?v=1795875229';
 import { stepWorld } from './physics.js?v=1795875229';
@@ -95,9 +96,9 @@ function updateChallengeHud(prog) {
   document.getElementById('chHudSpawns').textContent = `Спавны: ${Math.max(0, ch.spawns - spawnsUsed)}/${ch.spawns}`;
   document.getElementById('chHudFill').style.width = (prog ? prog.pct : 0) + '%';
   const gEl = document.getElementById('chHudGoal');
-  if (prog && prog.failed) gEl.innerHTML = `<span class="ch-hud-fail">💀 Клетки погибли — нажмите ↻ или измените геном</span>`;
+  if (prog && prog.failed) gEl.innerHTML = `<span class="ch-hud-fail">${ico('skull', 13)} Клетки погибли — нажмите ↻ или измените геном</span>`;
   else gEl.textContent = (prog && prog.statusText) ? prog.statusText : ch.goalText;
-  document.getElementById('chHudHint').textContent = spawnsUsed === 0 ? ('💡 ' + ch.hint) : '';
+  document.getElementById('chHudHint').innerHTML = spawnsUsed === 0 ? (ico('hint', 12) + ' ' + ch.hint) : '';
 }
 
 function startChallenge(ch) {
@@ -129,7 +130,7 @@ function startChallenge(ch) {
   selectedCell = null; selectedCellId = 0; popHistory = [];
   mainCam.x = 0; mainCam.y = 0; mainCam.zoom = Math.min(window.innerWidth, window.innerHeight - 90) / (rad * 2.18);
   const hdr = document.querySelector('.cl-header'); if (hdr) hdr.classList.add('in-campaign');
-  const tEl = document.querySelector('.cl-title'); if (tEl) tEl.innerHTML = `<span class="cl-camp-pill">🏆 УР. #${ch.id}</span> ${ch.title}`;
+  const tEl = document.querySelector('.cl-title'); if (tEl) tEl.innerHTML = `<span class="cl-camp-pill">${ico('trophy', 13)} УР. #${ch.id}</span> ${ch.title}`;
   setChallengeLocks(true); closeDrawer(); currentTool = 'spawn'; updateToolBtns(); updateChallengeHud(null); switchTab('dish');
 }
 
@@ -154,15 +155,15 @@ function exitChallenge(toTab = 'dish') {
 
 function showChallengeVictoryModal(ch, res) {
   const modal = document.getElementById('challengeModal'); if (!modal) return;
-  document.getElementById('chModTitle').textContent = res.campaignDone ? '👑 Кампания полностью пройдена!' : `🏆 Испытание #${ch.id} пройдено!`;
+  document.getElementById('chModTitle').innerHTML = res.campaignDone ? ico('crown', 18) + ' Кампания полностью пройдена!' : `${ico('trophy', 18)} Испытание #${ch.id} пройдено!`;
   let body = `<div>Вы успешно выполнили задачу <b>«${ch.title}»</b> (${ch.goalText}).</div>`;
-  if (res.unlockedType) body += `<div class="ch-unlock-box">🔓 Открыт новый вид клетки: <b>${CELL_TYPES[res.unlockedType]?.name || res.unlockedType}</b>!<br>Теперь он доступен в Редакторе и Песочнице.</div>`;
-  else if (res.campaignDone) body += `<div class="ch-unlock-box">🎉 Все виды клеток полностью открыты для свободной песочницы!</div>`;
-  else body += `<div class="ch-unlock-box">★ Испытание мастерства засчитано! Открыт следующий уровень.</div>`;
+  if (res.unlockedType) body += `<div class="ch-unlock-box">${ico('unlock', 15)} Открыт новый вид клетки: <b>${CELL_TYPES[res.unlockedType]?.name || res.unlockedType}</b>!<br>Теперь он доступен в Редакторе и Песочнице.</div>`;
+  else if (res.campaignDone) body += `<div class="ch-unlock-box">${ico('crown', 15)} Все виды клеток полностью открыты для свободной песочницы!</div>`;
+  else body += `<div class="ch-unlock-box">${ico('star', 15)} Испытание мастерства засчитано! Открыт следующий уровень.</div>`;
   document.getElementById('chModBody').innerHTML = body;
   const nextCh = CHALLENGES.find(c => c.id === ch.id + 1), nBtn = document.getElementById('chModNext');
   if (nextCh) { nBtn.textContent = `Уровень #${nextCh.id} →`; nBtn.onclick = () => { modal.style.display = 'none'; startChallenge(nextCh); }; }
-  else { nBtn.textContent = '🧪 В песочницу'; nBtn.onclick = () => { modal.style.display = 'none'; exitChallenge('dish'); }; }
+  else { nBtn.innerHTML = ico('sandbox', 14) + ' В песочницу'; nBtn.onclick = () => { modal.style.display = 'none'; exitChallenge('dish'); }; }
   document.getElementById('chModList').textContent = 'К выбору уровней';
   document.getElementById('chModList').onclick = () => { modal.style.display = 'none'; exitChallenge('campaign'); };
   modal.style.display = 'flex';
@@ -308,11 +309,11 @@ mainCanvas.addEventListener('wheel', e => {
 function openPresets() {
   if (activeChallenge) return;
   drawer.innerHTML = `
-    <div class="drawer-header"><h3>🧪 Пресеты Project CellO</h3><button class="close-btn" id="closeD">×</button></div>
+    <div class="drawer-header"><h3>${ico('sandbox', 16)} Пресеты Project CellO</h3><button class="close-btn" id="closeD">×</button></div>
     ${PRESETS.map((p, idx) => {
       const soupLk = p.isSoup && !isCampaignComplete(), lk = p.isSoup ? [] : getLockedTypesInGenome(p.genome), isLk = soupLk || lk.length > 0;
       return `<div class="preset-card ${isLk ? 'locked' : ''}" data-pi="${idx}" data-locked="${isLk ? '1' : ''}">
-        <div><div class="preset-title">${isLk ? '🔒 ' : ''}${p.name}</div><div class="preset-desc">${isLk ? (soupLk ? 'Откроется после прохождения всей кампании' : ('Нужно открыть: ' + lk.map(t => CELL_TYPES[t]?.short || t).join(', '))) : p.desc}</div></div>
+        <div><div class="preset-title">${isLk ? ico('lock', 13) + ' ' : ''}${p.name}</div><div class="preset-desc">${isLk ? (soupLk ? 'Откроется после прохождения всей кампании' : ('Нужно открыть: ' + lk.map(t => CELL_TYPES[t]?.short || t).join(', '))) : p.desc}</div></div>
         <span class="badge">${isLk ? 'Закрыто' : 'Выбрать'}</span></div>`;
     }).join('')}
   `;
@@ -339,8 +340,8 @@ function openEnv() {
   const curRadius = getDishRadius();
   const curMaxCells = getDishMaxCells();
   drawer.innerHTML = `
-    <div class="drawer-header"><h3>🌍 Среда чашки ${activeChallenge ? '🔒' : ''}</h3><button class="close-btn" id="closeD">×</button></div>
-    ${activeChallenge ? '<div class="env-locked-banner">🔒 В испытании настройки субстрата заблокированы (только просмотр)</div>' : ''}
+    <div class="drawer-header"><h3>${ico('globe', 16)} Среда чашки ${activeChallenge ? ico('lock', 14) : ''}</h3><button class="close-btn" id="closeD">×</button></div>
+    ${activeChallenge ? `<div class="env-locked-banner">${ico('lock', 14)} В испытании настройки субстрата заблокированы (только просмотр)</div>` : ''}
     <div class="field">
       <label>Режим мутации</label>
       <select id="eMutMode">
@@ -425,14 +426,14 @@ function openInspector(c) {
   inspectorOpen = true;
   drawer.innerHTML = `
     <div class="drawer-header" style="margin-bottom:6px;padding-bottom:4px;">
-      <h3 style="font-size:13px;">🔍 #${c.id} · ${c.genome.name} <span style="color:var(--muted);font-weight:400;">(ID ${c.genome.id})</span></h3>
+      <h3 style="font-size:13px;">${ico('inspect', 14)} #${c.id} · ${c.genome.name} <span style="color:var(--muted);font-weight:400;">(ID ${c.genome.id})</span></h3>
       <button class="close-btn" id="closeD">×</button>
     </div>
     <div id="inspLive" style="font-size:11px;line-height:1.45;margin-bottom:7px;"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;">
-      <button class="btn ${followSelected ? 'active' : ''}" id="btnFollowC" style="justify-content:center;padding:5px 4px;font-size:11px;">🎯 Следить</button>
-      <button class="btn" id="btnCloneG" style="justify-content:center;padding:5px 4px;font-size:11px;">🧬 Спавн</button>
-      <button class="btn primary" id="btnEditG" style="justify-content:center;padding:5px 4px;font-size:11px;">⚙️ Редактор</button>
+      <button class="btn ${followSelected ? 'active' : ''}" id="btnFollowC" style="justify-content:center;padding:5px 4px;font-size:11px;">${ico('target', 13)} Следить</button>
+      <button class="btn" id="btnCloneG" style="justify-content:center;padding:5px 4px;font-size:11px;">${ico('dna', 13)} Спавн</button>
+      <button class="btn primary" id="btnEditG" style="justify-content:center;padding:5px 4px;font-size:11px;">${ico('gear', 13)} Редактор</button>
     </div>
   `;
   drawer.classList.add('open');
@@ -719,7 +720,7 @@ async function boot() {
   wasmEng = await tryLoadWasmEngine();
   const engEl = document.getElementById('stEngine');
   if (engEl) {
-    engEl.textContent = wasmEng ? 'Zig WASM ⚡' : 'JS';
+    engEl.innerHTML = wasmEng ? ico('bolt', 13) + ' Zig WASM' : 'JS';
     engEl.style.color = wasmEng ? '#ffa000' : '#94a3b8';
   }
   seedInitialDish();

@@ -1,3 +1,4 @@
+import { ico } from './icons.js';
 import { CELL_TYPES, makeMode, padModes, genGenomeId } from './config.js?v=1795817314';
 
 export const STARTER_TYPES = ['phagocyte', 'photocyte'];
@@ -21,7 +22,7 @@ export const CHALLENGES = [
   { id: 4, chapter: 1, title: 'К свету!', desc: 'Узкий луч света быстро вращается вокруг чашки. Неподвижные клетки не успевают набрать массу.', hint: 'Сделайте подвижного фото-пловца (Фотоцит + Жгутоцит + Липоцит).', unlock: 'keratinocyte', spawns: 3, initFood: 25, env: { foodRate: 0.06, foodNutrition: 1.1, lightBase: 1.15, lightStyle: 'rim', lightRange: 0.52, lightRotate: true, lightRotSpeed: 0.42, dayNight: false, gravity: 0, viscosity: 0.94, mutationMode: 'off', radius: 540 }, goal: { cells: 55 }, goalText: 'Вырастить 55 клеток' },
   { id: 5, chapter: 1, title: 'Охота в бульоне', desc: 'Большая тёмная чашка: еда редкая, но сытная. Сидячие клетки обречены на голод.', hint: 'Соберите быстрого пловца: Фагоцит спереди + Жгутоцит сзади (приоритет к Фагоциту).', unlock: 'devorocyte', spawns: 2, initFood: 55, env: { foodRate: 0.14, foodNutrition: 2.3, lightBase: 0.04, lightStyle: 'uniform', lightRotate: false, dayNight: false, gravity: 0, viscosity: 0.94, mutationMode: 'off', radius: 600 }, goal: { cells: 45 }, goalText: 'Вырастить 45 клеток' },
 
-  { id: 6, chapter: 2, title: 'Первая охота', desc: 'Еды нет, но чашка кишит дикими Фотоцитами, которые сами размножаются на свету. Ваш Фотоцит запрещён — охотьтесь!', hint: 'Соберите подвижного хищника: Девороцит спереди + Жгутоцит сзади (и Липоцит для запаса).', unlock: 'glueocyte', spawns: 3, initFood: 0, bannedTypes: ['photocyte'], natives: [{ preset: 'photo_prey', count: 26 }], env: { foodRate: 0, foodNutrition: 1.0, lightBase: 1.1, lightStyle: 'uniform', lightRotate: false, dayNight: false, gravity: 0, viscosity: 0.94, mutationMode: 'off', radius: 540 }, goal: { reqType: 'devorocyte', reqCount: 20 }, goalText: 'Вырастить 20 Девороцитов (🚫 без Фотоцита)' },
+  { id: 6, chapter: 2, title: 'Первая охота', desc: 'Еды нет, но чашка кишит дикими Фотоцитами, которые сами размножаются на свету. Ваш Фотоцит запрещён — охотьтесь!', hint: 'Соберите подвижного хищника: Девороцит спереди + Жгутоцит сзади (и Липоцит для запаса).', unlock: 'glueocyte', spawns: 3, initFood: 0, bannedTypes: ['photocyte'], natives: [{ preset: 'photo_prey', count: 26 }], env: { foodRate: 0, foodNutrition: 1.0, lightBase: 1.1, lightStyle: 'uniform', lightRotate: false, dayNight: false, gravity: 0, viscosity: 0.94, mutationMode: 'off', radius: 540 }, goal: { reqType: 'devorocyte', reqCount: 20 }, goalText: 'Вырастить 20 Девороцитов (без Фотоцита)' },
   { id: 7, chapter: 2, title: 'Крепость под огнём', desc: '10 диких хищников патрулируют чашку со светом у края. Без брони колонию сожрут.', hint: 'Прикройте Фотоциты кольцом Кератиноцитов и держитесь в светлой зоне.', unlock: 'spinocyte', spawns: 3, initFood: 30, natives: [{ preset: 'predator', count: 5 }], env: { foodRate: 0.08, foodNutrition: 1.0, lightBase: 1.15, lightStyle: 'uniform', lightRange: 1.0, lightRotate: false, dayNight: false, gravity: 0, viscosity: 0.94, mutationMode: 'off', radius: 540 }, goal: { cells: 35, ticks: 2400, reqType: 'keratinocyte', reqCount: 8 }, goalText: '2400 тиков, ≥35 кл. и ≥8 Кератиноцитов' },
   { id: 8, chapter: 2, title: 'Колючий ответ', desc: 'Испытание мастерства: 14 хищников в почти полной темноте. Выживет только колючий организм.', hint: 'Комбинируйте Спиноциты (контратака), Фагоциты и Кератиноциты.', unlock: null, spawns: 3, initFood: 95, natives: [{ preset: 'dark_predator', count: 5 }], env: { foodRate: 0.52, foodNutrition: 1.8, lightBase: 0.08, lightStyle: 'uniform', lightRotate: false, dayNight: false, gravity: 0, viscosity: 0.94, mutationMode: 'off', radius: 560 }, goal: { cells: 40, ticks: 2400, reqType: 'spinocyte', reqCount: 10 }, goalText: '2400 тиков, ≥40 кл. и ≥10 Спиноцитов' },
   { id: 9, chapter: 2, title: 'Липкий якорь', desc: 'Сильная гравитация сбрасывает всех на тёмное дно, а свет светит только тонкой полосой сверху.', hint: 'Приклейтесь Глюоцитом к верхнему краю у света или плывите вверх Жгутоцитом.', unlock: 'buoyocyte', spawns: 3, initFood: 20, env: { foodRate: 0.05, foodNutrition: 1.2, lightBase: 1.15, lightStyle: 'rim', lightAngle: -90, lightRange: 0.55, lightRotate: false, dayNight: false, gravity: 0.075, viscosity: 0.94, mutationMode: 'off', radius: 540 }, goal: { cells: 45 }, goalText: 'Вырастить 45 клеток при гравитации' },
@@ -189,7 +190,7 @@ export function renderCampaignUI(container, activeChallenge, handlers) {
   let html = `
     <div class="home-modes">
       <div class="home-mode-card sandbox">
-        <div class="home-mode-title">🧪 Песочница</div>
+        <div class="home-mode-title">${ico('sandbox', 18)} Песочница</div>
         <div class="home-mode-desc">Экспериментальная чашка со свободными настройками субстрата. Доступно видов: <b style="color:#9be564">${unlocked.size} / ${totalTypes}</b>.</div>
         <div class="home-mode-foot">
           <span class="camp-note">${done.size >= CHALLENGES.length ? 'Все виды и пресеты открыты!' : 'Пройдите кампанию, чтобы открыть все виды'}</span>
@@ -197,11 +198,11 @@ export function renderCampaignUI(container, activeChallenge, handlers) {
         </div>
       </div>
       <div class="home-mode-card campaign">
-        <div class="home-mode-title">🏆 Кампания (Испытания)</div>
+        <div class="home-mode-title">${ico('trophy', 18)} Кампания (Испытания)</div>
         <div class="home-mode-desc">Пройдено: <b style="color:#ffd166">${done.size} / ${CHALLENGES.length}</b> • Открыто видов: <b style="color:#9be564">${unlocked.size} / ${totalTypes}</b></div>
         <div class="camp-pbar"><div class="camp-pbar-fill" style="width:${pct}%"></div></div>
         <div class="home-mode-foot">
-          <span class="camp-note">${done.size >= CHALLENGES.length ? '🎉 Кампания полностью завершена!' : 'Отдельный субстрат под каждый уровень'}</span>
+          <span class="camp-note">${done.size >= CHALLENGES.length ? ico('crown', 14) + ' Кампания полностью завершена!' : 'Отдельный субстрат под каждый уровень'}</span>
           <button class="btn" id="campResetBtn" title="Сбросить прогресс">↺ Сброс</button>
         </div>
       </div>
@@ -213,12 +214,12 @@ export function renderCampaignUI(container, activeChallenge, handlers) {
     for (const ch of items) {
       const isDone = done.has(ch.id), playable = isChallengePlayable(ch), isAct = activeChallenge && activeChallenge.id === ch.id;
       const rName = ch.unlock ? (CELL_TYPES[ch.unlock]?.name.split(' (')[0] || ch.unlock) : null;
-      const badge = rName ? `<span class="camp-badge ${isDone ? 'done' : 'reward'}">${isDone ? '✓' : '🔓'} +${rName}</span>` : `<span class="camp-badge star">★ Мастерство</span>`;
+      const badge = rName ? `<span class="camp-badge ${isDone ? 'done' : 'reward'}">${isDone ? ico('check', 12) : ico('unlock', 12)} +${rName}</span>` : `<span class="camp-badge star">${ico('star', 12)} Мастерство</span>`;
       html += `
         <div class="camp-card ${isDone ? 'done' : ''} ${!playable ? 'locked' : ''} ${isAct ? 'active' : ''}">
           <div class="camp-card-top"><span class="camp-num">#${ch.id}</span><span class="camp-name">${ch.title}</span>${badge}</div>
           <div class="camp-desc">${ch.desc}</div>
-          <div class="camp-foot"><span class="camp-goal">🎯 ${ch.goalText} (лимит: ${ch.spawns})</span>
+          <div class="camp-foot"><span class="camp-goal">${ico('target', 14)} ${ch.goalText} (лимит: ${ch.spawns})</span>
             <button class="btn ${isAct ? 'active' : (playable ? 'primary' : '')}" data-start-ch="${ch.id}" ${playable ? '' : 'disabled'}>${isAct ? 'Идёт...' : (!playable ? '🔒' : (isDone ? '↻ Повтор' : '▶ Старт'))}</button>
           </div>
         </div>`;

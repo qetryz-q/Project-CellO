@@ -24,7 +24,7 @@ jobs:
         run: |
           rm -rf www
           mkdir -p www
-          cp index.html www/
+          cp index.html icon.svg www/
           cp -r css js wasm www/
 
       - name: Install Capacitor & create Android project
@@ -33,44 +33,23 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Generate Project CellO app icon
+      - name: Generate Project CellO vector app icon
         run: |
-          python3 - << 'PY'
-          import os, zlib, struct, math
-          def make_png(size):
-              raw = bytearray()
-              cx = cy = size / 2.0
-              r_out = size * 0.44
-              r_in = size * 0.37
-              nx, ny, nr = cx + size * 0.05, cy - size * 0.02, size * 0.13
-              for y in range(size):
-                  raw.append(0)
-                  for x in range(size):
-                      d = math.hypot(x - cx, y - cy)
-                      dn = math.hypot(x - nx, y - ny)
-                      if d > r_out:
-                          px = (24, 24, 24, 255)
-                      elif d > r_in:
-                          px = (83, 150, 37, 255)
-                      elif dn < nr:
-                          px = (44, 89, 20, 255)
-                      else:
-                          px = (155, 229, 100, 255)
-                      raw.extend(px)
-              def chunk(tag, data):
-                  return struct.pack('>I', len(data)) + tag + data + struct.pack('>I', zlib.crc32(tag + data) & 0xffffffff)
-              ihdr = struct.pack('>IIBBBBB', size, size, 8, 6, 0, 0, 0)
-              return b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', ihdr) + chunk(b'IDAT', zlib.compress(bytes(raw), 9)) + chunk(b'IEND', b'')
-          sizes = {'mipmap-mdpi': 48, 'mipmap-hdpi': 72, 'mipmap-xhdpi': 96, 'mipmap-xxhdpi': 144, 'mipmap-xxxhdpi': 192}
-          base = 'android/app/src/main/res'
-          for folder, sz in sizes.items():
-              d = os.path.join(base, folder)
-              if os.path.isdir(d):
-                  png = make_png(sz)
-                  for name in ('ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png'):
-                      with open(os.path.join(d, name), 'wb') as f: f.write(png)
-          PY
-
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+          BASE=android/app/src/main/res
+          for pair in "mdpi:48" "hdpi:72" "xhdpi:96" "xxhdpi:144" "xxxhdpi:192"; do
+            d="$BASE/mipmap-${pair%%:*}"
+            sz="${pair##*:}"
+            if [ -d "$d" ]; then
+              rsvg-convert -w "$sz" -h "$sz" icon.svg -o "$d/ic_launcher.png"
+              rsvg-convert -w "$sz" -h "$sz" icon.svg -o "$d/ic_launcher_round.png"
+              fg=$((sz * 2))
+              rsvg-convert -w "$fg" -h "$fg" icon.svg -o "$d/ic_launcher_foreground.png"
+            fi
+          done
+          if [ -f "$BASE/values/ic_launcher_background.xml" ]; then
+            sed -i 's/#[0-9A-Fa-f]\{6\}/#0b110d/g' "$BASE/values/ic_launcher_background.xml"
+          fi
       - name: Build APK
         run: |
           cd android

@@ -462,3 +462,6 @@ input[type="text"]:focus { outline: none; border-bottom-color: var(--accent); }
 .home-mode-title { font-size: 16px; font-weight: 700; color: #f5f5f5; }
 .home-mode-desc { font-size: 12px; color: #bbb; line-height: 1.4; }
 .home-mode-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; }
+
+.ci-ico { display: inline-block; vertical-align: -0.18em; flex-shrink: 0; }
+.cl-title { display: inline-flex; align-items: center; gap: 6px; }
